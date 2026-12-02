@@ -17,7 +17,7 @@ Welcome. Waypost Notes is a calm, local-first personal workspace built on **Obsi
 
 ## Step 1: Pick Your Edition Guide
 
-Both editions give you the exact same calm dark theme, PARA folders, free Granola meeting sync, and 24 modular skills. Pick the guide that matches how you want to work:
+Both editions give you the exact same calm dark theme, PARA folders, free Granola meeting sync, and 26 modular skills. Pick the guide that matches how you want to work:
 
 ### 1. Copilot Edition *(Recommended for Beginners & Mobile)*
 * Everything runs inside **one single app: Obsidian** using the [Obsidian Copilot plugin](https://github.com/logancyang/obsidian-copilot).

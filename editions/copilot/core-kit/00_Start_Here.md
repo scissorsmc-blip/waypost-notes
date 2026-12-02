@@ -61,7 +61,9 @@ Type **`/`** in the Copilot chat box to pick any built-in Waypost Notes workflow
 
 * **`/onboard`** - 5-minute guided vault personalization interview.
 * **`/morning-plan`** - Build today's Daily Note, Top 3 Priorities, and rolled-over tasks.
-* **`/daily-review`** - Wrap up the day, mark completed tasks, and carry open items to tomorrow.
+* **`/midday-check`** - Safe, repeatable midday check-in (meetings, finished tasks, and "what's next") without rolling tasks over.
+* **`/daily-review`** - Wrap up the day, clean up expired temp notes, mark completed tasks, and carry open items to tomorrow.
+* **`/temp-note`** - Save copy-paste drafts, social posts, or messages into `00_Inbox/` with one-click Copy blocks that auto-delete tonight.
 * **`/inbox-processor`** - Sort messy notes in `00_Inbox/` into the right PARA folders.
 * **`/action-extractor`** - Pull commitments and action items out of meeting notes.
 * **`/context-restorer`** - Instant recap of where you left off on any project.

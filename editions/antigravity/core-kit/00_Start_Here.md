@@ -52,7 +52,9 @@ Antigravity will ask you 6-8 plain-English questions about your work, personal l
 Just type any of these in Google Antigravity:
 
 * **`/morning-plan`** (or say *"good morning"*) - Build today's agenda, pull open tasks, and set your Top 3 Priorities.
-* **`/daily-review`** (or say *"good night"*) - Wrap up the day, mark completed tasks, and roll unfinished items to tomorrow.
+* **`/midday-check`** (or say *"midday check"*) - Safe, repeatable midday pulse (meetings, connected email, finished tasks, and "what's next") without rolling tasks over.
+* **`/daily-review`** (or say *"good night"*) - Wrap up the day, clean up expired temp notes, mark completed tasks, and roll unfinished items to tomorrow.
+* **`/temp-note`** (or say *"put this in a temp note"*) - Save drafts, posts, or messages into `00_Inbox/` with one-click Copy blocks that auto-delete tonight.
 * **`/inbox-processor`** - Sort messy inbox notes into the right folders automatically.
 * **`/task-breakdown`** - Turn a big, overwhelming project into tiny 10-minute steps.
 * **`/context-restorer`** - Instant recap of where you left off on any project.

@@ -128,7 +128,7 @@ if [ -z "$KIT" ]; then
   echo "Choose which kit to install:"
   echo "  [1] Core Kit (Recommended for Beginners)"
   echo "      - PARA vault, persistent AI memory, Granola sync script, Calm Slate dark theme,"
-  echo "        and 12 everyday /commands."
+  echo "        and 14 everyday /commands."
   echo ""
   echo "  [2] Full Kit (Power-Up Bundle)"
   echo "      - Everything in Core Kit PLUS 12 extended /commands, 5 Calm Slate wallpapers,"
@@ -268,7 +268,7 @@ fi
 mkdir -p "$VAULT_PATH"
 copy_folder_safe "$SOURCE_ROOT/core-kit" "$VAULT_PATH"
 copy_folder_safe "$SOURCE_ROOT/editions/$EDITION/core-kit" "$VAULT_PATH"
-echo "[+] Installed Core Kit vault structure, templates, dark theme, Granola sync, and 12 core skills."
+echo "[+] Installed Core Kit vault structure, templates, dark theme, Granola sync, and 14 core skills."
 
 if [ "$KIT" = "full" ]; then
   copy_folder_safe "$SOURCE_ROOT/full-kit-addons" "$VAULT_PATH"

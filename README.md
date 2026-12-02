@@ -10,7 +10,7 @@
 
 ## Choose Your Edition (Both Included in This Repo)
 
-Both editions share the exact same PARA vault structure, persistent AI memory (`06_Metadata/Gemini/`), 24 modular skills, free **Granola** meeting sync (`granola_sync.py`), **Calm Slate** low-glare dark theme, and free device sync guides.
+Both editions share the exact same PARA vault structure, persistent AI memory (`06_Metadata/Gemini/`), 26 modular skills, free **Granola** meeting sync (`granola_sync.py`), **Calm Slate** low-glare dark theme, and free device sync guides.
 
 | Feature | Copilot Edition *(Recommended for Beginners & Mobile)* | Antigravity Edition *(Desktop Power Workspace)* |
 | :--- | :--- | :--- |
@@ -30,7 +30,7 @@ Both editions share the exact same PARA vault structure, persistent AI memory (`
 | **Built-In Free Auto-Sync** (Apple iCloud for Mac/iOS, Syncthing + `.stignore` for Android/Windows, OneDrive & Google Drive desktop options, `SYNC_GUIDE.md`) | **Yes** | **Yes** |
 | **Persistent AI Memory** (`06_Metadata/Gemini/` + `Brain_Cockpit.md`) | Yes | Yes |
 | **5-Minute AI Setup Interview** (`/onboard`) | Yes | Yes |
-| **12 Everyday Skills & `/` Commands** (Morning Plan, Daily Review, Action Extractor, Task Breakdown, De-AI, etc.) | Yes | Yes |
+| **14 Everyday Skills & `/` Commands** (Morning Plan, Midday Check, Daily Review, Temp Note, Action Extractor, Task Breakdown, De-AI, etc.) | Yes | Yes |
 | **Calm Slate Low-Glare Dark Theme** (`calm-slate-dark.css`) | Yes | Yes |
 | **12 Extended Skills & `/` Commands** (Premortem, Slide Decks, Financial Audit, Privacy, Study Coach, etc.) | - | **Yes** |
 | **5 Matching Calm Slate Wallpapers + Android/Samsung System Theme Guide** | - | **Yes** |
@@ -108,10 +108,10 @@ curl -fsSL https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/
 
 ```text
 waypost-notes/
-├── core-kit/                  # Shared Core Kit (PARA, templates, Calm Slate theme, granola_sync.py, 11 shared core skills)
+├── core-kit/                  # Shared Core Kit (PARA, templates, Calm Slate theme, granola_sync.py, 13 shared core skills)
 ├── full-kit-addons/           # Shared Full Kit (12 extended skills, 5 wallpapers, theme guide, optional sync scripts)
 ├── editions/
-│   ├── copilot/               # Copilot Edition overlay (plugin config, 24 Copilot /prompts, Memory/, System-Prompts/, guide)
+│   ├── copilot/               # Copilot Edition overlay (plugin config, 26 Copilot /prompts, Memory/, System-Prompts/, guide)
 │   └── antigravity/           # Antigravity Edition overlay (.agents/, AGENTS.md, Brain_Cockpit.md, guide)
 └── installers/                # Unified Windows/macOS installers + edition shortcut launchers
 ```

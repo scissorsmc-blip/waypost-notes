@@ -74,8 +74,10 @@ This vault uses the **PARA** framework:
 All commands are available directly via **`/`** inside Obsidian Copilot (`06_Metadata/Gemini/Prompts/` and `06_Metadata/Gemini/Skills/`):
 
 * **`/onboard`**: Run the interactive 5-minute vault personalization interview.
-* **`/morning-plan`**: Build today's Daily Note, set Top 3 Priorities, and roll over open tasks.
-* **`/daily-review`**: Reconcile completed tasks, migrate incomplete items to tomorrow (`- [>]`), and run vault hygiene.
+* **`/morning-plan`**: Build today's Daily Note, set Top 3 Priorities, roll over open tasks, and optionally check connected read-only emails for pertinent items.
+* **`/midday-check`**: Safe, repeatable midday check-in that syncs recent meetings, checks off finished tasks, and anchors the rest of today without rolling tasks over or deleting temp notes.
+* **`/daily-review`**: Clean up expired `/temp-note` files, optionally sweep connected emails for missed items, reconcile completed tasks, migrate incomplete items to tomorrow (`- [>]`), and run vault hygiene.
+* **`/temp-note`**: Save copy-paste drafts, social posts, emails, or snippets into `00_Inbox/` with one-click Copy blocks tagged `status: temp` for automatic evening deletion during `/daily-review`.
 * **`/inbox-processor`**: Organize and file loose notes in `00_Inbox/` into PARA folders.
 * **`/action-extractor`**: Pull commitments and action items out of recent meeting notes into today's task list.
 * **`/context-restorer`**: Summarize where you left off on any project or life area.

@@ -111,7 +111,7 @@ if (-not $Kit) {
     Write-Host "Choose which kit to install:" -ForegroundColor Yellow
     Write-Host "  [1] Core Kit (Recommended for Beginners)"
     Write-Host "      - PARA vault, persistent AI memory, Granola sync script, Calm Slate dark theme,"
-    Write-Host "        and 12 everyday /commands."
+    Write-Host "        and 14 everyday /commands."
     Write-Host ""
     Write-Host "  [2] Full Kit (Power-Up Bundle)"
     Write-Host "      - Everything in Core Kit PLUS 12 extended /commands, 5 Calm Slate wallpapers,"
@@ -243,7 +243,7 @@ if ((Test-Path (Join-Path $localRepoRoot "core-kit\SYNC_GUIDE.md")) -and (Test-P
 New-Item -ItemType Directory -Force -Path $VaultPath | Out-Null
 Copy-FolderSafe (Join-Path $sourceRoot "core-kit") $VaultPath
 Copy-FolderSafe (Join-Path $sourceRoot "editions\$Edition\core-kit") $VaultPath
-Write-Host "[+] Installed Core Kit vault structure, templates, dark theme, Granola sync, and 12 core skills." -ForegroundColor Green
+Write-Host "[+] Installed Core Kit vault structure, templates, dark theme, Granola sync, and 14 core skills." -ForegroundColor Green
 
 if ($Kit -eq "full") {
     Copy-FolderSafe (Join-Path $sourceRoot "full-kit-addons") $VaultPath
