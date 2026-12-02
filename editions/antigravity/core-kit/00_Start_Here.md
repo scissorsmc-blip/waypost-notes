@@ -57,7 +57,7 @@ Just type any of these in Google Antigravity:
 * **`/temp-note`** (or say *"put this in a temp note"*) - Save drafts, posts, or messages into `00_Inbox/` with one-click Copy blocks that auto-delete tonight.
 * **`/inbox-processor`** - Sort messy inbox notes into the right folders automatically.
 * **`/task-breakdown`** - Turn a big, overwhelming project into tiny 10-minute steps.
-* **`/context-restorer`** - Instant recap of where you left off on any project.
+* **`/context-restorer`** (or say *"where was i"*) - Instant recap of where you left off on any project.
 * **`/thinking-partner`** - Brainstorm an idea before you start writing.
 * **`/de-aiify`** - Rewrite stiff or robotic drafts into your natural human voice.
 

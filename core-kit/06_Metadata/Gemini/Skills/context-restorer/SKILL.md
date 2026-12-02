@@ -1,6 +1,6 @@
 ---
 name: context-restorer
-description: Cognitive resumption anchor. Eliminates the friction of returning to a project or life area after time away by summarizing where you left off and the single next decision.
+description: Cognitive resumption anchor. Eliminates the friction of returning to a project or life area after time away by summarizing where you left off and the single next decision. Use when the user says "/context-restorer" or "where was i".
 ---
 
 # Context Restorer (`/context-restorer`)
