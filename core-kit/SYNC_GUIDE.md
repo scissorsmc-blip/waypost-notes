@@ -42,16 +42,23 @@ Uses **Syncthing** on your computer and **Syncthing-Fork** on Android. Notes syn
 
 ---
 
-## Option C: Windows + Android Using OneDrive or Google Drive *(No Remotely Save)*
+## Option C: Desktop-to-Desktop Sync & Cloud Backup Using OneDrive or Google Drive
 
-If you prefer OneDrive or Google Drive as your sync hub instead of Syncthing:
+OneDrive and Google Drive are great choices for **backing up your vault to the cloud** and **syncing between multiple Windows PCs and Macs** (both are selectable directly during the Waypost Notes installer).
 
-1. **On Windows**: Keep your vault inside OneDrive or Google Drive for Desktop, right-click the folder, and choose **Always keep on this device**.
-2. **On Android**: Install **FolderSync** (or **OneSync** / **DriveSync**) - **never** enable Obsidian's Remotely Save plugin at the same time.
-3. **Turn on 3 Required Settings** inside your Android sync app:
-   * Sync Type: **Two-way**
-   * **Sync Deletions**: **ON** (prevents deleted files from reappearing)
-   * Ignore folders: `.obsidian/workspace*.json`, `.trash`, `06_Metadata/Gemini/Debug-Logs`, `06_Metadata/Gemini/Backups`
+> **Important Limitation**: Neither OneDrive nor Google Drive syncs **natively** to mobile Obsidian on iPhone/iPad or Android. For phone/tablet sync, use Option A (iCloud on Mac + iOS), Option B (Syncthing on Android), or the optional Android bridge below.
+
+1. **Keep Your Vault Offline (Required so Obsidian Plugins Never Stall)**:
+   * **OneDrive (Windows)**: The Waypost Notes installer automatically pins your folder (`Always keep on this device`). Verify a solid green checkmark appears on your vault folder in File Explorer.
+   * **OneDrive (Mac)**: Right-click your vault folder in Finder -> **Always Keep on This Device**.
+   * **Google Drive for Desktop (Windows & Mac)**: Right-click your vault folder -> **Offline access -> Available offline** (or switch Google Drive preferences from *Stream files* to **Mirror files**).
+2. **Avoid Workspace Conflicts Across Computers**: Close Obsidian on Computer A and let OneDrive/Google Drive finish syncing before opening Obsidian on Computer B.
+3. **Optional Android Phone / Tablet Bridge *(No Remotely Save)***:
+   * Install **FolderSync** (or **OneSync** / **DriveSync**) on Android - **never** enable Obsidian's Remotely Save plugin at the same time.
+   * Turn on 3 required settings inside your Android sync app:
+     * Sync Type: **Two-way**
+     * **Sync Deletions**: **ON** (prevents deleted files from reappearing)
+     * Ignore folders: `.obsidian/workspace*.json`, `.trash`, `06_Metadata/Gemini/Debug-Logs`, `06_Metadata/Gemini/Backups`
 
 ---
 

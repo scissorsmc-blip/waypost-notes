@@ -52,4 +52,19 @@ If you already know which edition you want, copy one command below (or run the i
   curl -fsSL https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/installers/install-antigravity-mac.sh | bash
   ```
 
+---
+
+## Need to Uninstall Later?
+
+You can cleanly remove Waypost Notes at any time. The guided uninstaller keeps your notes safe unless you explicitly type `DELETE`, and lets you pick which desktop apps (Obsidian, Granola, Antigravity, Syncthing) to remove while leaving OneDrive, Google Drive, and iCloud untouched.
+
+* **Windows (PowerShell):**
+  ```powershell
+  irm https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/installers/uninstall-windows.ps1 | iex
+  ```
+* **macOS (Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/installers/uninstall-mac.sh | bash
+  ```
+
 For full screenshots, skill details, and the community Ideas Board, visit **[waypostnotes.com](https://waypostnotes.com)**.

@@ -16,7 +16,7 @@ param(
     [string]$Edition = "",
     [ValidateSet("", "core", "full")]
     [string]$Kit = "",
-    [ValidateSet("", "syncthing", "onedrive", "local")]
+    [ValidateSet("", "syncthing", "onedrive", "googledrive", "local")]
     [string]$SyncMode = "",
     [string]$VaultPath = "",
     [string]$RepoOwner = "scissorsmc-blip",
@@ -54,6 +54,34 @@ function Copy-FolderSafe($Source, $Destination) {
             }
         }
     }
+}
+
+function Find-OneDriveRoot {
+    foreach ($candidate in @($env:OneDrive, $env:OneDriveConsumer, $env:OneDriveCommercial)) {
+        if ($candidate -and (Test-Path $candidate)) { return $candidate }
+    }
+    $fallback = Get-ChildItem -Path $env:USERPROFILE -Directory -Filter "OneDrive*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($fallback) { return $fallback.FullName }
+    return $null
+}
+
+function Find-GoogleDriveRoot {
+    try {
+        foreach ($drive in (Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue)) {
+            if ($drive.Root -and ($drive.Root -ne "C:\")) {
+                $myDrive = Join-Path $drive.Root "My Drive"
+                if (Test-Path $myDrive) { return $myDrive }
+            }
+        }
+    } catch {}
+    foreach ($candidate in @(
+        (Join-Path $env:USERPROFILE "Google Drive\My Drive"),
+        (Join-Path $env:USERPROFILE "Google Drive"),
+        (Join-Path $env:USERPROFILE "My Drive")
+    )) {
+        if (Test-Path $candidate) { return $candidate }
+    }
+    return $null
 }
 
 Write-Header "Waypost Notes - Windows Setup"
@@ -98,14 +126,16 @@ Write-Host "[+] Selected Kit: $($Kit.ToUpper()) KIT" -ForegroundColor Green
 if (-not $SyncMode) {
     Write-Host ""
     Write-Host "How will you sync Waypost Notes with other devices?" -ForegroundColor Yellow
-    Write-Host "  [1] Windows + Android Phone/Tablet (Recommended - Free Syncthing, 1 QR scan, zero zombie files)"
-    Write-Host "  [2] Windows + OneDrive (Desktop / Cloud Backup, or FolderSync on Android)"
-    Write-Host "  [3] This PC Only (Local Documents folder - no sync)"
+    Write-Host "  [1] Windows + Android Phone/Tablet (Recommended for Mobile - Free Syncthing, 1 QR scan)"
+    Write-Host "  [2] OneDrive (Desktop-to-Desktop Sync & Cloud Backup - no native phone sync)"
+    Write-Host "  [3] Google Drive (Desktop-to-Desktop Sync & Cloud Backup - no native phone sync)"
+    Write-Host "  [4] This PC Only (Local Documents folder - no cloud sync)"
     Write-Host ""
-    $schoice = Read-Host "Enter 1, 2, or 3 [Default: 1]"
+    $schoice = Read-Host "Enter 1, 2, 3, or 4 [Default: 1]"
     switch ($schoice) {
         "2" { $SyncMode = "onedrive" }
-        "3" { $SyncMode = "local" }
+        "3" { $SyncMode = "googledrive" }
+        "4" { $SyncMode = "local" }
         default { $SyncMode = "syncthing" }
     }
 }
@@ -113,11 +143,30 @@ Write-Host "[+] Sync mode: $SyncMode" -ForegroundColor Green
 
 # 4. Pick Vault Folder
 $defaultFolderName = if ($Edition -eq "copilot") { "WaypostNotesCopilot" } else { "WaypostNotes" }
+$cloudRootFound = $true
 if (-not $VaultPath) {
-    $defaultRoot = if (($SyncMode -eq "onedrive" -or $SyncMode -eq "syncthing") -and $env:OneDrive -and (Test-Path $env:OneDrive)) {
-        Join-Path $env:OneDrive "Obsidian\$defaultFolderName"
+    if ($SyncMode -eq "onedrive") {
+        $odRoot = Find-OneDriveRoot
+        if ($odRoot) {
+            $defaultRoot = Join-Path $odRoot "Obsidian\$defaultFolderName"
+        } else {
+            $cloudRootFound = $false
+            Write-Host "[i] OneDrive folder was not detected on this PC yet; defaulting to Documents." -ForegroundColor Yellow
+            Write-Host "    Sign into OneDrive first (or paste your OneDrive path below) if you want cloud sync." -ForegroundColor Yellow
+            $defaultRoot = Join-Path $env:USERPROFILE "Documents\$defaultFolderName"
+        }
+    } elseif ($SyncMode -eq "googledrive") {
+        $gdRoot = Find-GoogleDriveRoot
+        if ($gdRoot) {
+            $defaultRoot = Join-Path $gdRoot "Obsidian\$defaultFolderName"
+        } else {
+            $cloudRootFound = $false
+            Write-Host "[i] Google Drive for Desktop ('My Drive') was not detected on this PC yet; defaulting to Documents." -ForegroundColor Yellow
+            Write-Host "    Install & sign into Google Drive for Desktop (https://www.google.com/drive/download/) or paste your My Drive path below." -ForegroundColor Yellow
+            $defaultRoot = Join-Path $env:USERPROFILE "Documents\$defaultFolderName"
+        }
     } else {
-        Join-Path $env:USERPROFILE "Documents\$defaultFolderName"
+        $defaultRoot = Join-Path $env:USERPROFILE "Documents\$defaultFolderName"
     }
     Write-Host ""
     Write-Host "Where should your Waypost Notes vault folder be created?" -ForegroundColor Yellow
@@ -300,7 +349,28 @@ if ($SyncMode -eq "syncthing") {
         Write-Host "[i] Download free Syncthing from https://syncthing.net and follow SYNC_GUIDE.md." -ForegroundColor Yellow
     }
 } elseif ($SyncMode -eq "onedrive") {
-    Write-Host "[i] Tip: Right-click '$VaultPath' in File Explorer -> 'Always keep on this device'. See SYNC_GUIDE.md." -ForegroundColor Yellow
+    try {
+        & attrib.exe +P -U "$VaultPath" /S /D 2>$null | Out-Null
+        Write-Host "[+] Pinned '$VaultPath' for offline availability (OneDrive 'Always keep on this device')." -ForegroundColor Green
+    } catch {
+        Write-Host "[i] Tip: Right-click '$VaultPath' in File Explorer -> 'Always keep on this device'." -ForegroundColor Yellow
+    }
+    Write-Host "[i] OneDrive note: Great for desktop-to-desktop sync and cloud backup (does not sync natively to mobile Obsidian)." -ForegroundColor Yellow
+    Write-Host "    Close Obsidian on one computer before opening it on another to avoid workspace conflicts. See SYNC_GUIDE.md." -ForegroundColor Yellow
+} elseif ($SyncMode -eq "googledrive") {
+    if (-not $cloudRootFound -and -not $SkipAppInstall -and (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-Host "[*] Checking/installing Google Drive for Desktop via winget..."
+        try {
+            winget install --id Google.GoogleDrive -e --accept-source-agreements --accept-package-agreements --silent | Out-Null
+            Write-Host "[+] Google Drive for Desktop ready. Sign in and move '$VaultPath' into 'My Drive\Obsidian\' if needed." -ForegroundColor Green
+        } catch {
+            Write-Host "[i] Download Google Drive for Desktop from: https://www.google.com/drive/download/" -ForegroundColor Yellow
+        }
+    }
+    Write-Host "[!] IMPORTANT for Google Drive: Right-click '$VaultPath' in File Explorer -> Offline access -> Available offline" -ForegroundColor Yellow
+    Write-Host "    (or set Google Drive for Desktop to 'Mirror files') so Obsidian plugins never stall on cloud-streamed stubs." -ForegroundColor Yellow
+    Write-Host "[i] Google Drive note: Great for desktop-to-desktop sync and cloud backup (does not sync natively to mobile Obsidian)." -ForegroundColor Yellow
+    Write-Host "    Close Obsidian on one computer before opening it on another to avoid workspace conflicts. See SYNC_GUIDE.md." -ForegroundColor Yellow
 }
 
 # 9. Optional Python venv setup for Full Kit

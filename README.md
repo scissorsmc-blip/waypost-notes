@@ -27,7 +27,7 @@ Both editions share the exact same PARA vault structure, persistent AI memory (`
 | :--- | :---: | :---: |
 | **Obsidian PARA Vault** (`Inbox`, `Projects`, `Areas`, `Resources`, `Archive`) | Yes | Yes |
 | **Granola Meeting Notes & Sync** (Free plan, zero-dependency `granola_sync.py` -> `00_Inbox/Granola/`) | **Yes** | **Yes** |
-| **Built-In Free Auto-Sync** (Apple iCloud for Mac/iOS, Syncthing + `.stignore` for Android/Windows, `SYNC_GUIDE.md`) | **Yes** | **Yes** |
+| **Built-In Free Auto-Sync** (Apple iCloud for Mac/iOS, Syncthing + `.stignore` for Android/Windows, OneDrive & Google Drive desktop options, `SYNC_GUIDE.md`) | **Yes** | **Yes** |
 | **Persistent AI Memory** (`06_Metadata/Gemini/` + `Brain_Cockpit.md`) | Yes | Yes |
 | **5-Minute AI Setup Interview** (`/onboard`) | Yes | Yes |
 | **12 Everyday Skills & `/` Commands** (Morning Plan, Daily Review, Action Extractor, Task Breakdown, De-AI, etc.) | Yes | Yes |
@@ -74,7 +74,7 @@ Prefer not to run any terminal commands (or setting up on a locked-down work PC)
 
 1. Download and install **[Obsidian](https://obsidian.md)** and **[Granola](https://www.granola.ai)** (plus **[Google Antigravity](https://antigravity.google)** if choosing Antigravity Edition).
 2. Click the green **`<> Code`** button -> **Download ZIP** and unzip it.
-3. Move the **`core-kit/`** folder into your **Documents**, **OneDrive**, or **iCloud** folder and rename it **`WaypostNotes`** (or **`WaypostNotesCopilot`**).
+3. Move the **`core-kit/`** folder into your **Documents**, **OneDrive**, **Google Drive**, or **iCloud** folder and rename it **`WaypostNotes`** (or **`WaypostNotesCopilot`**).
 4. Copy the files from your chosen edition overlay into that same vault folder:
    * **Copilot Edition:** Copy everything inside `editions/copilot/core-kit/` into your vault folder.
    * **Antigravity Edition:** Copy everything inside `editions/antigravity/core-kit/` into your vault folder (and copy `06_Metadata/Gemini/Skills/` into `.agents/skills/`).
@@ -83,6 +83,24 @@ Prefer not to run any terminal commands (or setting up on a locked-down work PC)
    * **Copilot Edition:** Go to **Settings > Community Plugins > Turn on > Browse** -> install and enable **`Copilot`** (by Logan Yang). Your pre-configured settings load automatically.
    * **Antigravity Edition:** Open **Google Antigravity** -> **Open Folder** -> pick your vault folder.
 6. Run `python "03_Resources/Automation & Scripts/granola_sync.py" --auth` once (uses Python standard library only) so your Granola meetings sync into `00_Inbox/Granola/`.
+
+---
+
+## Uninstalling Waypost Notes
+
+Want to cleanly remove Waypost Notes (or reset a test folder)? The guided uninstaller unregisters the vault from Obsidian, cleans up Syncthing and local tool wiring, asks before deleting your notes folder (requires typing `DELETE`), and lets you choose which desktop apps to remove (never uninstalls OneDrive, Google Drive, iCloud, or system Python).
+
+**Windows 10 / 11 (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/installers/uninstall-windows.ps1 | iex
+```
+
+**macOS (Terminal):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/installers/uninstall-mac.sh | bash
+```
+
+*(Preview without deleting anything: run locally with `-DryRun` on Windows or `DRY_RUN=1` on macOS.)*
 
 ---
 

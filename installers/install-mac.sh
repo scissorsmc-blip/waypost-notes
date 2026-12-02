@@ -4,7 +4,7 @@
 # Sets up Waypost Notes on macOS with your choice of edition:
 #   - Copilot Edition (Single App: Obsidian + Copilot plugin for Gemini or any supported AI)
 #   - Antigravity Edition (Obsidian + Google Antigravity desktop workspace)
-# Configures automatic device sync (Apple iCloud for iPhone/iPad OR Syncthing for Android),
+# Configures device sync (Apple iCloud, Syncthing, OneDrive, or Google Drive),
 # creates your PARA + AI Memory vault (06_Metadata/Gemini/), and registers it in Obsidian.
 
 set -euo pipefail
@@ -58,6 +58,42 @@ copy_folder_safe() {
   )
 }
 
+find_onedrive_root() {
+  local d
+  for d in "$HOME/Library/CloudStorage"/OneDrive-*; do
+    if [ -d "$d" ]; then
+      printf '%s' "$d"
+      return 0
+    fi
+  done
+  if [ -d "$HOME/OneDrive" ]; then
+    printf '%s' "$HOME/OneDrive"
+    return 0
+  fi
+  return 1
+}
+
+find_googledrive_root() {
+  local d
+  for d in "$HOME/Library/CloudStorage"/GoogleDrive-*; do
+    if [ -d "$d/My Drive" ]; then
+      printf '%s' "$d/My Drive"
+      return 0
+    elif [ -d "$d" ]; then
+      printf '%s' "$d"
+      return 0
+    fi
+  done
+  if [ -d "$HOME/Google Drive/My Drive" ]; then
+    printf '%s' "$HOME/Google Drive/My Drive"
+    return 0
+  elif [ -d "$HOME/Google Drive" ]; then
+    printf '%s' "$HOME/Google Drive"
+    return 0
+  fi
+  return 1
+}
+
 header "Waypost Notes - macOS Setup"
 echo "Local-first Obsidian PARA vault with persistent AI memory (06_Metadata/Gemini),"
 echo "free Granola meeting sync, Calm Slate dark theme, and automatic device sync."
@@ -109,18 +145,23 @@ if [ -z "$SYNC_MODE" ]; then
   echo "How will you sync Waypost Notes with other devices?"
   echo "  [1] Mac + iPhone / iPad (Recommended for Apple - Free built-in iCloud Drive)"
   echo "  [2] Mac + Android or Windows (Recommended for Android - Free Syncthing, 1 QR scan)"
-  echo "  [3] Mac Only (Local Documents folder - no sync)"
+  echo "  [3] OneDrive (Desktop-to-Desktop Sync & Cloud Backup - no native phone sync)"
+  echo "  [4] Google Drive (Desktop-to-Desktop Sync & Cloud Backup - no native phone sync)"
+  echo "  [5] Mac Only (Local Documents folder - no cloud sync)"
   echo ""
-  ask_input "Enter 1, 2, or 3 [Default: 1]: " sync_choice
+  ask_input "Enter 1, 2, 3, 4, or 5 [Default: 1]: " sync_choice
   case "$sync_choice" in
     2) SYNC_MODE="syncthing" ;;
-    3) SYNC_MODE="local" ;;
+    3) SYNC_MODE="onedrive" ;;
+    4) SYNC_MODE="googledrive" ;;
+    5) SYNC_MODE="local" ;;
     *) SYNC_MODE="icloud" ;;
   esac
 fi
 echo "[+] Sync mode: $SYNC_MODE"
 
 # 4. Pick Vault Folder
+CLOUD_ROOT_FOUND="1"
 if [ -z "$VAULT_PATH" ]; then
   OBSIDIAN_ICLOUD="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents"
   GENERIC_ICLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
@@ -129,6 +170,26 @@ if [ -z "$VAULT_PATH" ]; then
       DEFAULT_VAULT="$OBSIDIAN_ICLOUD/$DEFAULT_FOLDER_NAME"
     else
       echo "[i] iCloud Drive folder not detected on this Mac yet; falling back to Documents."
+      DEFAULT_VAULT="$HOME/Documents/$DEFAULT_FOLDER_NAME"
+    fi
+  elif [ "$SYNC_MODE" = "onedrive" ]; then
+    OD_ROOT="$(find_onedrive_root || true)"
+    if [ -n "$OD_ROOT" ]; then
+      DEFAULT_VAULT="$OD_ROOT/Obsidian/$DEFAULT_FOLDER_NAME"
+    else
+      CLOUD_ROOT_FOUND="0"
+      echo "[i] OneDrive folder was not detected on this Mac yet; defaulting to Documents."
+      echo "    Install/sign into OneDrive (or paste your OneDrive path below) if you want cloud sync."
+      DEFAULT_VAULT="$HOME/Documents/$DEFAULT_FOLDER_NAME"
+    fi
+  elif [ "$SYNC_MODE" = "googledrive" ]; then
+    GD_ROOT="$(find_googledrive_root || true)"
+    if [ -n "$GD_ROOT" ]; then
+      DEFAULT_VAULT="$GD_ROOT/Obsidian/$DEFAULT_FOLDER_NAME"
+    else
+      CLOUD_ROOT_FOUND="0"
+      echo "[i] Google Drive for Desktop was not detected on this Mac yet; defaulting to Documents."
+      echo "    Install/sign into Google Drive (https://www.google.com/drive/download/) or paste your My Drive path below."
       DEFAULT_VAULT="$HOME/Documents/$DEFAULT_FOLDER_NAME"
     fi
   else
@@ -290,6 +351,24 @@ if [ "$SYNC_MODE" = "syncthing" ]; then
   fi
 elif [ "$SYNC_MODE" = "icloud" ]; then
   echo "[+] Vault placed in Apple iCloud Drive Obsidian container for automatic iPhone/iPad sync."
+elif [ "$SYNC_MODE" = "onedrive" ]; then
+  if [ "$CLOUD_ROOT_FOUND" = "0" ] && [ "$SKIP_APP_INSTALL" != "1" ] && command -v brew >/dev/null 2>&1; then
+    echo "[*] Checking/installing Microsoft OneDrive via Homebrew..."
+    brew list --cask onedrive >/dev/null 2>&1 || brew install --cask onedrive || true
+  fi
+  echo "[!] IMPORTANT for OneDrive: Right-click '$VAULT_PATH' in Finder -> 'Always Keep on This Device'"
+  echo "    so Obsidian plugins never stall on cloud-only placeholders."
+  echo "[i] OneDrive note: Great for desktop-to-desktop sync and cloud backup (does not sync natively to mobile Obsidian)."
+  echo "    Close Obsidian on one computer before opening it on another to avoid workspace conflicts. See SYNC_GUIDE.md."
+elif [ "$SYNC_MODE" = "googledrive" ]; then
+  if [ "$CLOUD_ROOT_FOUND" = "0" ] && [ "$SKIP_APP_INSTALL" != "1" ] && command -v brew >/dev/null 2>&1; then
+    echo "[*] Checking/installing Google Drive for Desktop via Homebrew..."
+    brew list --cask google-drive >/dev/null 2>&1 || brew install --cask google-drive || true
+  fi
+  echo "[!] IMPORTANT for Google Drive: Right-click '$VAULT_PATH' in Finder -> Offline access -> Available offline"
+  echo "    (or set Google Drive for Desktop to 'Mirror files') so Obsidian plugins never stall on streamed stubs."
+  echo "[i] Google Drive note: Great for desktop-to-desktop sync and cloud backup (does not sync natively to mobile Obsidian)."
+  echo "    Close Obsidian on one computer before opening it on another to avoid workspace conflicts. See SYNC_GUIDE.md."
 fi
 
 # 9. Optional Python venv for Full Kit

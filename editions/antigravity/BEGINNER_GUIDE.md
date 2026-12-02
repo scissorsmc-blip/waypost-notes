@@ -41,7 +41,7 @@ irm https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/install
 
 - [ ] Answer the 3 simple prompts on screen:
   1. **Kit**: Press **`1`** (Core Kit) and hit Enter.
-  2. **Device Sync**: Press **`1`** if you have an Android phone/tablet (free Syncthing), **`2`** for OneDrive, or **`3`** for this PC only.
+  2. **Device Sync**: Press **`1`** for Android phone/tablet (free Syncthing), **`2`** for OneDrive (desktop sync/backup), **`3`** for Google Drive (desktop sync/backup), or **`4`** for this PC only.
   3. **Folder Location**: Press **Enter** to accept the recommended folder.
 
 ### On Mac
@@ -54,12 +54,12 @@ curl -fsSL https://raw.githubusercontent.com/scissorsmc-blip/waypost-notes/main/
 
 - [ ] Answer the 3 simple prompts on screen:
   1. **Kit**: Press **`1`** (Core Kit) and hit Enter.
-  2. **Device Sync**: Press **`1`** if you use an iPhone/iPad (automatic free Apple iCloud), **`2`** for Android/Windows (free Syncthing), or **`3`** for Mac only.
+  2. **Device Sync**: Press **`1`** for iPhone/iPad (automatic free Apple iCloud), **`2`** for Android/Windows (free Syncthing), **`3`** for OneDrive (desktop sync/backup), **`4`** for Google Drive (desktop sync/backup), or **`5`** for Mac only.
   3. **Folder Location**: Press **Enter** to accept the recommended folder.
 
 ### Prefer No Terminal Commands At All? (3-Click Alternative)
 - [ ] Download and install **[Obsidian](https://obsidian.md)**, **[Google Antigravity](https://antigravity.google)**, and **[Granola](https://www.granola.ai)** directly from their websites.
-- [ ] On GitHub, click the green **`<> Code`** button -> **Download ZIP** -> unzip it -> move the **`core-kit`** folder into your Documents, OneDrive, or iCloud folder and rename it **`WaypostNotes`**, then copy everything inside **`editions/antigravity/core-kit/`** into that same folder (and copy `06_Metadata/Gemini/Skills/` into `.agents/skills/`).
+- [ ] On GitHub, click the green **`<> Code`** button -> **Download ZIP** -> unzip it -> move the **`core-kit`** folder into your Documents, OneDrive, Google Drive, or iCloud folder and rename it **`WaypostNotes`**, then copy everything inside **`editions/antigravity/core-kit/`** into that same folder (and copy `06_Metadata/Gemini/Skills/` into `.agents/skills/`).
 - [ ] Open **Obsidian** -> click **Open folder as vault** -> pick **`WaypostNotes`**.
 
 ---
